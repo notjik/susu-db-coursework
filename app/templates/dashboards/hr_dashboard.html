@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Дашборд HR{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Панель кадровика</h4>
+  <a class="btn btn-outline-secondary" href="{{ url_for('hr.employees_list') }}">Все сотрудники</a>
+  <a class="btn btn-primary" href="{{ url_for('hr.create_employee') }}">
+    <i class="bi bi-person-plus-fill"></i> Новый сотрудник
+  </a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Подразделения</div>
+        <div class="h4 mb-0">{{ departments|length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Штатные единицы</div>
+        <div class="h4 mb-0">{{ total_staffing }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Сотрудники</div>
+        <div class="h4 mb-0">{{ total_employees }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form class="row g-3 mb-3">
+  <div class="col-md-6">
+    <label class="form-label">Подразделение</label>
+    <select class="form-select" name="department_id" onchange="this.form.submit()">
+      {% for d in departments %}
+        <option value="{{ d.department_id }}" {% if d.department_id == dept_id %}selected{% endif %}>{{ d.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Дата штатки</label>
+    <input type="date" class="form-control" name="date" value="{{ target_date }}" onchange="this.form.submit()">
+  </div>
+</form>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Штатное расписание (вакансии)</h5>
+        {% if staffing %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Должность</th>
+                  <th class="text-center">Всего</th>
+                  <th class="text-center">Занято</th>
+                  <th class="text-center">Вакантно</th>
+                </tr>
+              </thead>
+              <tbody>
+              {% for s in staffing %}
+                <tr>
+                  <td>{{ s.position_name }}</td>
+                  <td class="text-center">{{ s.total_units }}</td>
+                  <td class="text-center">{{ s.occupied_units }}</td>
+                  <td class="text-center {% if s.vacant_units > 0 %}text-danger fw-semibold{% endif %}">{{ s.vacant_units }}</td>
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">Нет данных</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Сотрудники подразделения</h5>
+        {% if employees %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Сотрудник</th>
+                  <th>Должность</th>
+                  <th>Дата приёма</th>
+                  <th>Год рождения</th>
+                </tr>
+              </thead>
+              <tbody>
+              {% for e in employees %}
+                <tr>
+                  <td>{{ e.employee_name }}</td>
+                  <td>{{ e.position_name }}</td>
+                  <td>{{ e.hire_date }}</td>
+                  <td>{{ e.birth_year }}</td>
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">Нет данных</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

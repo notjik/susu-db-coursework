@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Новый сотрудник{% endblock %}
+{% block content %}
+<h4 class="mb-3">Создать сотрудника</h4>
+<form method="post" class="card shadow-sm p-3">
+  {{ form.hidden_tag() }}
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">{{ form.last_name.label }}</label>
+      {{ form.last_name(class="form-control") }}
+      {% for e in form.last_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">{{ form.first_name.label }}</label>
+      {{ form.first_name(class="form-control") }}
+      {% for e in form.first_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">{{ form.middle_name.label }}</label>
+      {{ form.middle_name(class="form-control") }}
+      {% for e in form.middle_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">{{ form.birth_year.label }}</label>
+      {{ form.birth_year(class="form-control") }}
+      {% for e in form.birth_year.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="col-md-5">
+      <label class="form-label">{{ form.staffing_id.label }}</label>
+      {{ form.staffing_id(class="form-select") }}
+      {% for e in form.staffing_id.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">{{ form.hire_date.label }}</label>
+      {{ form.hire_date(class="form-control") }}
+      {% for e in form.hire_date.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+  </div>
+  <div class="mt-3">
+    {{ form.submit(class="btn btn-primary") }}
+    <a href="{{ url_for('hr.dashboard') }}" class="btn btn-secondary ms-2">Отмена</a>
+  </div>
+</form>
+{% endblock %}

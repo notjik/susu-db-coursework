@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<h4>Профиль</h4>
+{% if employee %}
+  <p><strong>ФИО:</strong> {{ employee.full_name }}</p>
+  <p><strong>Год рождения:</strong> {{ employee.birth_year }}</p>
+  <p><strong>Дата приёма:</strong> {{ employee.hire_date }}</p>
+{% else %}
+  <p class="text-muted">Нет привязки к сотруднику.</p>
+{% endif %}
+{% endblock %}

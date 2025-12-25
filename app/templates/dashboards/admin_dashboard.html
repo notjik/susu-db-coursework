@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Дашборд администратора{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Панель администратора</h4>
+  <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.hr_users_list') }}">HR-пользователи</a>
+  <a class="btn btn-primary" href="{{ url_for('admin.create_hr_user') }}">
+    <i class="bi bi-person-plus-fill"></i> Новый HR-пользователь
+  </a>
+</div>
+<div class="row g-3">
+  <div class="col-sm-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Подразделения</div>
+        <div class="h4 mb-0">{{ counts.departments }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Отделы</div>
+        <div class="h4 mb-0">{{ counts.divisions }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Должности</div>
+        <div class="h4 mb-0">{{ counts.positions }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Штатные единицы</div>
+        <div class="h4 mb-0">{{ counts.staffing }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Сотрудники</div>
+        <div class="h4 mb-0">{{ counts.employees }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Пользователи</div>
+        <div class="h4 mb-0">{{ counts.users }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

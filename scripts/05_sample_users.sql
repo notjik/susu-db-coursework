@@ -1,0 +1,8 @@
+-- Примеры пользователей (исполнять вручную из-за хэширования пароля)
+-- CREATE USER ivanov_employee WITH PASSWORD 'secure_pass_123';
+-- CREATE USER petrov_hr WITH PASSWORD 'secure_pass_456';
+-- CREATE USER sidorov_admin WITH PASSWORD 'secure_pass_789';
+-- GRANT employee_role TO ivanov_employee;
+-- GRANT hr_specialist_role TO petrov_hr;
+-- GRANT admin_role TO sidorov_admin;
+-- CREATE USER smirnov_hr WITH PASSWORD 'secure_pass_321' IN ROLE hr_specialist_role;

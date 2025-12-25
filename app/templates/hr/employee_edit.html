@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Редактировать сотрудника{% endblock %}
+{% block content %}
+<div class="container py-3">
+  <h4 class="mb-3">Редактировать: {{ employee.full_name }}</h4>
+  <form method="post">
+    {{ form.csrf_token }}
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">{{ form.last_name.label }}</label>
+        {{ form.last_name(class="form-control") }}
+        {% for e in form.last_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">{{ form.first_name.label }}</label>
+        {{ form.first_name(class="form-control") }}
+        {% for e in form.first_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">{{ form.middle_name.label }}</label>
+        {{ form.middle_name(class="form-control") }}
+        {% for e in form.middle_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <label class="form-label">{{ form.birth_year.label }}</label>
+        {{ form.birth_year(class="form-control") }}
+        {% for e in form.birth_year.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label">{{ form.hire_date.label }}</label>
+        {{ form.hire_date(class="form-control") }}
+        {% for e in form.hire_date.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">{{ form.staffing_id.label }}</label>
+        {{ form.staffing_id(class="form-select") }}
+        {% for e in form.staffing_id.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+    <a class="btn btn-link" href="{{ url_for('hr.employees_list') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

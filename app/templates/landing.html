@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Добро пожаловать{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+  <div class="container-fluid py-2">
+    <h1 class="display-6 fw-bold">HR System</h1>
+    <p class="col-md-8 fs-5">Авторизация required. Войдите, чтобы продолжить.</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">Войти</a>
+  </div>
+</div>
+{% endblock %}

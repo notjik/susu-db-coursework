@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Редактировать HR{% endblock %}
+{% block content %}
+<div class="container py-3">
+  <h4 class="mb-3">Редактировать HR: {{ user.username }}</h4>
+  <form method="post">
+    {{ form.csrf_token }}
+    <div class="mb-3">
+      <label class="form-label">{{ form.username.label }}</label>
+      {{ form.username(class="form-control") }}
+      {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">{{ form.email.label }}</label>
+      {{ form.email(class="form-control") }}
+      {% for e in form.email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">{{ form.password.label }}</label>
+      {{ form.password(class="form-control") }}
+      <div class="form-text">Оставьте пустым, если пароль не меняем.</div>
+      {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">{{ form.employee_id.label }}</label>
+      {{ form.employee_id(class="form-select") }}
+      {% for e in form.employee_id.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      <div class="form-text">Можно оставить без привязки.</div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+    <a class="btn btn-link" href="{{ url_for('admin.hr_users_list') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}
